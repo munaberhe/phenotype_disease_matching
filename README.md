@@ -201,26 +201,23 @@ With the virtual environment activated and all files in place:
 On the small curated dataset, both methods typically achieve very high (often perfect) accuracy due to strong lexical overlap between phenotype descriptions and disease descriptions.
 
 ---
-
 ## Results
 
 On the current toy dataset of five manually constructed cases:
 
-- **BM25 baseline (01_bm25_baseline.py)**  
-  - Top-1 accuracy: typically **1.00** (5/5 cases correctly matched).
+- **BM25 baseline (`01_bm25_baseline.py`)**
+  - Top-1 accuracy: **1.00**
 
-- **TF-IDF baseline (02_tfidf_baseline.py)**  
-  - Top-1 accuracy: typically **1.00** (5/5 cases correctly matched).
+- **TF-IDF baseline (`02_tfidf_baseline.py`)**
+  - Top-1 accuracy: **1.00**
 
-These results confirm that:
+- **LLM baseline (`03_llm_baseline.py`)**
+  - Top-1 accuracy: **1.00**
 
-- When phenotypes and disease descriptions are written in a clean, consistent way with clear wording overlap, even simple text-matching methods can successfully recover the correct diagnosis from a small candidate set.
-
-However, they do **not** reflect real-world difficulty, where:
-
-- Phenotypes can be incomplete, noisy, or phrased very differently.  
-- Many diseases share overlapping features.  
-- The candidate disease set is large.
+All three methods correctly recover the true disease for every case. This is expected given that:
+- the disease descriptions are short and focused,
+- the phenotype text is clean and closely matches the descriptions,
+- and the candidate disease set is very small.
 
 ---
 
@@ -246,23 +243,8 @@ However, they have important limitations:
   - they are sensitive to wording differences, spelling variations, and noise.
 - The current dataset is extremely small and curated, so it **underestimates** the difficulty of real rare disease diagnosis.
 
-### Relevance to an MSc thesis
+The LLM baseline also achieves perfect top-1 accuracy on this toy dataset, matching the performance of BM25 and TF-IDF. This shows that, in simple settings with clear lexical overlap and a small candidate set, classical IR methods and modern LLMs can behave similarly. The real value of LLMs is expected to appear in more realistic scenarios (noisy phenotypes, synonyms, partial information, larger disease sets), which motivates scaling this benchmark up in future work.
 
-Despite the simplicity, this project is valuable for your MSc work because it shows that you can:
-
-- Formulate a clinically-inspired task (map phenotypes to diseases).  
-- Build a toy dataset in a structured way (`diseases.csv`, `cases.csv`).  
-- Implement multiple baseline methods (BM25 and TF-IDF).  
-- Evaluate them and interpret the results.
-
-These baselines provide a solid reference point for more advanced work on:
-
-- Ontology-aware methods (e.g. using HPO).  
-- Supervised models trained on larger phenotype–disease datasets.  
-- **LLMs** that:
-  - ingest free-text phenotypes and disease descriptions,
-  - reason about semantic similarity and context,
-  - and produce more robust predictions even when wording differs.
 
 ### Future extensions
 
